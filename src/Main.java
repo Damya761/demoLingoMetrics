@@ -1,46 +1,46 @@
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Scanner;
 
 public class Main {
 
-
-
     public static void main(String[] args) throws IOException, InterruptedException {
-        System.out.println("Willkommen zu LingoMetrics, der Ort an dem du deine Texte analysieren lassen kannst!");
-
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Welchen Texttyp wollen Sie überprüfen?");
-        System.out.println("1 für Texttyp A");
-        System.out.println("2 für Texttyp B");
-        int type = sc.nextInt();
-        sc.nextLine();
+        System.out.println("Willkommen zu LingoMetrics!");
+        System.out.println("für hilfe gib ein:  --help ");
 
-        System.out.println("Gib den Pfad deiner .txt-Datei an:");
-        String path = sc.nextLine();
+        String[] input = sc.nextLine().split(" ");
+
+        if (input.length != 3 || !input[1].equals("--stil")) {
+            System.out.println("Falscher Aufruf.");
+            System.out.println("Beispiel: demotext.txt --stil \"WiSa\"");
+            return;
+        }
+
+        String path = input[0];
+        String stil = input[2].replace("\"", "");
 
         File file = new File(path);
+
+        if (!file.exists()) {
+            System.out.println("Fehler: Datei wurde nicht gefunden.");
+            return;
+        }
 
         System.out.println("Datei wird ausgelesen...");
         ladeSimulation();
 
         System.out.println("\n--- Inhalt der Datei ---");
-        try (Scanner scFile = new Scanner(file)) {
-            while (scFile.hasNextLine()) {
-                String line = scFile.nextLine();
-                System.out.println(line);
-            }
-        }
+        String content = Files.readString(Path.of(path));
+        System.out.println(content);
 
-        System.out.println();
-        System.out.println("Auswertung deines Textes folgt...");
+        System.out.println("\nAuswertung deines Textes folgt...");
         ladeSimulation();
 
-        System.out.println(getResult(type));
-
-        sc.close();
+        System.out.println(getResult(stil));
     }
 
     public static void ladeSimulation() throws InterruptedException {
@@ -52,66 +52,27 @@ public class Main {
         System.out.println();
     }
 
-    public static String getResult(int type) {
-        String texttyp;
-
-        switch (type) {
-            case 1:
-                texttyp = "Texttyp A (Platzhalter)";
-                break;
-            case 2:
-                texttyp = "Texttyp B (Platzhalter)";
-                break;
-            default:
-                texttyp = "Unbekannter Texttyp (Demo)";
-        }
-
+    public static String getResult(String stil) {
         return """
                ==========================================
                         LingoMetrics - Demoauswertung
                ==========================================
-               Gewählter Texttyp: %s
+               Gewählter Stil: %s
 
                Beispielhafte Metriken:
-                 Durchschnittliche Satzlänge : 17,8 Wörter
-                 Durchschnittliche Wortlänge : 5,9 Zeichen
-                 Füllwort-Anteil             : mittel
-                 Wortvielfalt                : auffällig
-                 Interpunktionsprofil        : unauffällig
+                 Mittlere Satzlänge        : 17,8 Wörter
+                 Wortlängenverteilung      : 5,9 Zeichen
+                 Füllwort-Anteil           : mittel
+                 Wortvielfalt              : auffällig
+                 Interpunktionsprofil      : unauffällig
 
                Beispielhafte Einschätzung:
                  Der eingegebene Text zeigt Merkmale,
-                 die teilweise zum gewählten Texttyp passen.
+                 die teilweise zum gewählten Stil passen.
 
                Demo-Bewertung:
                  Übereinstimmung mit Referenzstil: teilweise gegeben
                  Beispielnote: 2,7
-
-               
-               """.formatted(texttyp);
-    }
-
-    public static String result() {
-        String evaluation = "==========================================\n"
-                + "         LingoMetrics - Demoauswertung    \n"
-                + "==========================================\n"
-                + "Texttyp: wissenschaftlicher Text\n"
-                + "\n"
-                + "Metriken:\n"
-                + "  Durchschnittliche Satzlänge : 18,4 Wörter\n"
-                + "  Durchschnittliche Wortlänge : 6,2 Zeichen\n"
-                + "  Füllwort-Anteil             : gering\n"
-                + "  Wortvielfalt                : mittel\n"
-                + "\n"
-                + "Abweichung vom Referenzstil:\n"
-                + "  Satzlänge       : leicht erhöht\n"
-                + "  Stil insgesamt  : überwiegend passend\n"
-                + "\n"
-                + "Gesamtbewertung:\n"
-                + "  Stil des Textes entspricht weitgehend dem gewählten Typ.\n"
-                + "  Beispielnote: 2,3\n"
-                + "\n"
-                + "Hinweis: Dies ist eine beispielhafte Demo-Ausgabe.";
-        return evaluation;
+               """.formatted(stil);
     }
 }
