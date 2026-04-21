@@ -46,7 +46,7 @@ public class Main {
     public static void ladeSimulation() throws InterruptedException {
         System.out.print("Analysiere");
         for (int i = 0; i < 3; i++) {
-            Thread.sleep(500);
+            Thread.sleep(700);
             System.out.print(".");
         }
         System.out.println();
@@ -59,20 +59,20 @@ public class Main {
                ==========================================
                Gewählter Stil: %s
 
-               Beispielhafte Metriken:
-                 Mittlere Satzlänge        : 17,8 Wörter
-                 Wortlängenverteilung      : 5,9 Zeichen
-                 Füllwort-Anteil           : mittel
-                 Wortvielfalt              : auffällig
-                 Interpunktionsprofil      : unauffällig
-
-               Beispielhafte Einschätzung:
-                 Der eingegebene Text zeigt Merkmale,
-                 die teilweise zum gewählten Stil passen.
-
-               Demo-Bewertung:
-                 Übereinstimmung mit Referenzstil: teilweise gegeben
-                 Beispielnote: 2,7
+                Mittlere Satzlänge : ca. 21,3 Wörter
+                    Wortlängenverteilung : ca. 5,6 Zeichen
+                    Füllwort-Anteil : gering
+                    Wortvielfalt : hoch
+                    Interpunktionsprofil : auffällig
+                
+                Beispielhafte Einschätzung:
+                    Der eingegebene Text zeigt deutliche Merkmale eines wissenschaftlichen Stils, 
+                    insbesondere durch lange, strukturierte Sätze, hohe Wortvielfalt und formale 
+                    Ausdrucksweise.
+                
+                Demo-Bewertung:
+                    Übereinstimmung mit Referenzstil: weitgehend gegeben
+                    Beispielnote: 1,7
                """.formatted(stil);
     }
 }

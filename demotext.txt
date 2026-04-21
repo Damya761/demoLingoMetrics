@@ -1,0 +1,13 @@
+Die Arbeitsweise einer Turingmaschine ist die folgende. Zu Beginn steht die Eingabe x=(x1 ,…,xn )∈Σn in den Speicherzellen 0,…,n−1,
+alle anderen Speicherzellen enthalten das Leerzeichen.
+Das Gedächtnis ist im Zustand q0 . Im ersten Schritt wird Speicherzelle 0 betrachtet.
+Wird im Zustand q der Buchstabe a in Speicherzelle i gelesen und ist δ(q,a)=(q′,a′,j),
+dann wird der Buchstabe a in Speicherzelle i durch a′ ersetzt, der Gedächtnisinhalt q durch q′ ersetzt
+und als Nächstes Speicherzelle i+j betrachtet. Obwohl die Turingmaschine in Haltezuständen formal weiterarbeitet,
+wird als Rechenzeit der erste Zeitpunkt definiert, zu dem ein Haltezustand erreicht wird. Bei Suchproblemen findet sich
+die Ausgabe in den Speicherzellen 1,…,m, wenn Speicherzelle m+1 die erste mit positiver Nummer ist, die das Leerzeichen enthält.
+Bei Entscheidungsproblemen können wir die Ausgabe in den Haltezustand integrieren. Es ist dann Q′=Q+∪Q−. Die Eingabe wird akzeptiert,
+wenn in einem Zustand q∈Q+ angehalten wird, und abgelehnt, wenn in einem Zustand q∈Q− angehalten wird.​
+Turingmaschinen haben die Eigenschaft, dass an einem Rechenschritt nur das Gedächtnis, die Leseposition und die betrachtete Speicherzelle
+beteiligt sind. Es kann danach nur eine benachbarte Speicherzelle aufgesucht werden. Für einen praktischen Einsatz als Rechner ist dies
+ein gravierender Nachteil, für eine Analyse der Auswirkungen eines Rechenschritts aber ein entscheidender Vorteil.​
